@@ -24,8 +24,6 @@ class EmailNotification(Notification):
         print(f'Уведомление через email: {message}')
 
 
-
-
 # noti1 = Notification()
 # noti.send('Осторожно')
 tg_noti1 = TelegramNotification()
