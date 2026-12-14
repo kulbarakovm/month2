@@ -1,19 +1,9 @@
+from lessons.car import MyCar
+
 # Наследование
 #родительский класс, суперкласс
-
-class Car:
-    def __init__(self, marka, color):
-        self.marka = marka
-        self.color = color
-
-    def drive_to(self, destination):
-        print(f'Машина марки {self.marka} едет в сторону {destination}')
-
-    def change_color(self, new_color):
-        self.color = new_color #меняется только у объекта
-
 # дочерние классы, потомки, подклассы
-class ElectricCar(Car):
+class ElectricCar(MyCar):
     def __init__(self, marka, color, battery = 0):
         super().__init__(marka, color)
         self.battery = battery
@@ -32,7 +22,7 @@ class ElectricCar(Car):
         self.battery = 100
 
 
-class SportCar(Car):
+class SportCar(MyCar):
     pass
 
 tesla = ElectricCar('Tesla','yellow')
@@ -42,7 +32,7 @@ tesla.charge_battery()
 tesla.drive_to('Bishkek')
 
 # полиморфизм
-car1 = Car('mercedes', 'black')
+car1 = MyCar('mercedes', 'black')
 ferrari = SportCar('Ferrari', 'dark blue')
 
 tesla.drive_to(destination='Каракол')
