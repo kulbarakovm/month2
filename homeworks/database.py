@@ -6,10 +6,10 @@ def create_connection():
     connection = sqlite3.connect("library.db")
     return connection
 
-
 def create_table(connection):
     connection.execute("""
         CREATE TABLE IF NOT EXISTS books (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT,
             author TEXT,
             publication_year INTEGER,
@@ -24,12 +24,8 @@ def create_table(connection):
 def insert_books(connection):
     connection.execute("""
         INSERT INTO books (
-            name,
-            author,
-            publication_year,
-            genre,
-            number_of_pages,
-            number_of_copies
+            name, author, publication_year,
+            genre, number_of_pages, number_of_copies
         )
         VALUES
             ('Преступление и наказание', 'Фёдор Достоевский', 1866, 'Роман', 671, 5),
@@ -45,31 +41,51 @@ def insert_books(connection):
     """)
     connection.commit()
 
-
 def get_books(connection):
-    cursor = connection.execute("""
-        SELECT * FROM books
-    """)
+    cursor = connection.execute("SELECT * FROM books")
 
     books = cursor.fetchall()
 
-    print("\n========== СПИСОК КНИГ ==========")
+    for book in books:
+        print(book)
+
+
+def get_books_by_author(connection, author):
+    cursor = connection.execute(
+        "SELECT * FROM books WHERE author = ?",
+        (author,)
+    )
+
+    books = cursor.fetchall()
 
     for book in books:
-        print(f"""
-Название: {book[0]}
-Автор: {book[1]}
-Год издания: {book[2]}
-Жанр: {book[3]}
-Количество страниц: {book[4]}
-Количество копий: {book[5]}
-----------------------------------
-""")
+        print(book)
 
+def delete_book_by_id(connection, book_id):
+    connection.execute(
+        "DELETE FROM books WHERE id = ?",
+        (book_id,)
+    )
+    connection.commit()
 
 if __name__ == "__main__":
+
     connection = create_connection()
+
     create_table(connection)
+
     insert_books(connection)
+
+    print("\n========== ВСЕ КНИГИ ==========")
     get_books(connection)
+
+    print("\n========== КНИГИ ДОСТОЕВСКОГО ==========")
+    get_books_by_author(connection, "Фёдор Достоевский")
+
+    print("\n========== УДАЛЕНИЕ КНИГИ ==========")
+    delete_book_by_id(connection, 1)
+
+    print("\n========== КНИГИ ПОСЛЕ УДАЛЕНИЯ ==========")
+    get_books(connection)
+
     connection.close()
